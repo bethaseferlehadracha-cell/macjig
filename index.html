@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סדנת כתיבת מבחנים — החלק העיוני</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFDF8;
+    --card:#FFFFFF;
+    --ink:#3D3B45;
+    --ink-soft:#726F7C;
+    --line:#ECE6DC;
+
+    --blue:#AECBEA;
+    --blue-ink:#4E7CA6;
+    --blue-tint:#EFF5FB;
+
+    --lilac:#CFBEEA;
+    --lilac-ink:#7A5FA8;
+    --lilac-tint:#F5F1FB;
+
+    --peach:#FFD3AE;
+    --peach-ink:#C97A3B;
+    --peach-tint:#FFF6EC;
+
+    --olive:#B9C393;
+    --olive-ink:#6F7E45;
+    --olive-tint:#F3F5EC;
+
+    --radius:18px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Heebo', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Rubik', sans-serif;
+    margin:0;
+  }
+  p{margin:0;}
+  ul{margin:0;padding:0;list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+
+  /* ===== Progress bar ===== */
+  .progress-track{
+    position:sticky; top:0; z-index:50;
+    height:5px;
+    background:var(--line);
+    display:flex;
+  }
+  .progress-seg{
+    flex:1;
+    background:transparent;
+    margin-inline:1px;
+    transition:background .35s ease;
+  }
+  .progress-seg.filled{background:var(--seg-color, var(--blue));}
+
+  /* ===== Header ===== */
+  .site-header{
+    padding:44px 6% 0;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .header-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:32px;
+    flex-wrap:wrap;
+  }
+  .header-text{flex:1 1 420px; max-width:640px;}
+  .kicker{
+    display:inline-block;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:.5px;
+    color:var(--lilac-ink);
+    background:var(--lilac-tint);
+    border:1px solid var(--lilac);
+    padding:5px 14px;
+    border-radius:999px;
+    margin-bottom:16px;
+  }
+  .header-text h1{
+    font-size:clamp(30px,4.4vw,48px);
+    font-weight:800;
+    color:#453E5C;
+    line-height:1.18;
+    margin-bottom:14px;
+  }
+  .header-text p{
+    font-size:16.5px;
+    color:var(--ink-soft);
+    max-width:560px;
+  }
+  .header-icons{
+    display:flex;
+    gap:14px;
+    flex:0 0 auto;
+    padding-top:6px;
+  }
+  .icon-badge{
+    width:56px;height:56px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .icon-badge svg{width:26px;height:26px;}
+  .icon-badge.b1{background:var(--blue-tint);}
+  .icon-badge.b2{background:var(--lilac-tint); margin-top:18px;}
+  .icon-badge.b3{background:var(--peach-tint);}
+  .icon-badge.b4{background:var(--olive-tint); margin-top:18px;}
+
+  /* ===== Topic nav ===== */
+  .topic-nav-wrap{
+    position:sticky; top:5px; z-index:40;
+    background:rgba(255,253,248,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .topic-nav{
+    max-width:1180px;
+    margin:0 auto;
+    display:flex;
+    gap:8px;
+    padding:14px 6%;
+    overflow-x:auto;
+    scrollbar-width:thin;
+  }
+  .topic-nav::-webkit-scrollbar{height:5px;}
+  .topic-nav::-webkit-scrollbar-thumb{background:var(--line); border-radius:10px;}
+
+  .tab{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 16px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    white-space:nowrap;
+    font-size:14.5px;
+    font-weight:500;
+    color:var(--ink-soft);
+    transition:all .2s ease;
+    flex-shrink:0;
+  }
+  .tab .num{
+    width:20px;height:20px;
+    border-radius:50%;
+    background:var(--line);
+    color:#fff;
+    font-size:11px;
+    font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .tab:hover{border-color:var(--tab-color, var(--blue)); color:var(--ink);}
+  .tab.active{
+    background:var(--tab-tint, var(--blue-tint));
+    border-color:var(--tab-color, var(--blue));
+    color:var(--ink);
+    font-weight:700;
+  }
+  .tab.active .num{background:var(--tab-color, var(--blue-ink));}
+
+  /* ===== Main ===== */
+  main{
+    max-width:1180px;
+    margin:0 auto;
+    padding:40px 6% 100px;
+  }
+  .page{display:none; animation:fade .4s ease;}
+  .page.active{display:block;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .page-head{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    margin-bottom:8px;
+  }
+  .page-head .badge{
+    width:46px;height:46px;
+    border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .page-head .badge svg{width:22px;height:22px;}
+  .page-head h2{
+    font-size:clamp(22px,3vw,30px);
+    font-weight:700;
+    color:#453E5C;
+  }
+  .page-sub{
+    color:var(--ink-soft);
+    font-size:15.5px;
+    max-width:720px;
+    margin:14px 0 34px;
+  }
+
+  .section-label{
+    font-size:13px;
+    font-weight:700;
+    color:var(--ink-soft);
+    margin:38px 0 14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .section-label:first-of-type{margin-top:0;}
+  .section-label::before{
+    content:"";
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--dot-color, var(--blue));
+  }
+
+  /* cards grid */
+  .grid{display:grid; gap:16px;}
+  .grid.cols-4{grid-template-columns:repeat(4,1fr);}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr);}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr);}
+  @media(max-width:900px){
+    .grid.cols-4{grid-template-columns:repeat(2,1fr);}
+    .grid.cols-3{grid-template-columns:repeat(2,1fr);}
+  }
+  @media(max-width:560px){
+    .grid.cols-4, .grid.cols-3, .grid.cols-2{grid-template-columns:1fr;}
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+  }
+  .card h4{
+    font-size:16px;
+    font-weight:700;
+    margin-bottom:8px;
+    color:#453E5C;
+  }
+  .card p{
+    font-size:14.5px;
+    color:var(--ink-soft);
+  }
+  .card.tint-blue{background:var(--blue-tint); border-color:var(--blue);}
+  .card.tint-lilac{background:var(--lilac-tint); border-color:var(--lilac);}
+  .card.tint-peach{background:var(--peach-tint); border-color:var(--peach);}
+  .card.tint-olive{background:var(--olive-tint); border-color:var(--olive);}
+
+  .mini-icon{
+    width:36px;height:36px;
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:12px;
+  }
+  .mini-icon svg{width:18px;height:18px;}
+
+  /* stepper */
+  .stepper{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    counter-reset:step;
+  }
+  .step{
+    display:flex;
+    gap:18px;
+    position:relative;
+    padding-bottom:26px;
+  }
+  .step:last-child{padding-bottom:0;}
+  .step-line{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    flex-shrink:0;
+  }
+  .step-num{
+    width:38px;height:38px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;
+    font-size:15px;
+    color:#fff;
+    flex-shrink:0;
+    z-index:1;
+  }
+  .step-connector{
+    width:2px;
+    flex:1;
+    background:var(--line);
+    margin:4px 0;
+  }
+  .step:last-child .step-connector{display:none;}
+  .step-body{padding-top:5px; padding-bottom:6px;}
+  .step-body h4{font-size:16px; font-weight:700; margin-bottom:4px; color:#453E5C;}
+  .step-body p{font-size:14.5px; color:var(--ink-soft); max-width:640px;}
+  .step-body .tag{
+    display:inline-block;
+    font-size:12px;
+    font-weight:600;
+    color:var(--ink-soft);
+    background:var(--bg);
+    border:1px solid var(--line);
+    padding:2px 10px;
+    border-radius:999px;
+    margin-top:6px;
+  }
+
+  /* level ladder */
+  .ladder{
+    display:flex;
+    flex-direction:column-reverse;
+    gap:12px;
+    max-width:640px;
+  }
+  .rung{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 20px;
+  }
+  .rung .rung-num{
+    width:32px;height:32px;
+    border-radius:9px;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;
+    font-size:14px;
+    color:#fff;
+    flex-shrink:0;
+  }
+  .rung h4{font-size:15.5px; font-weight:700; margin-bottom:2px; color:#453E5C;}
+  .rung p{font-size:13.5px; color:var(--ink-soft);}
+
+  .example-box{
+    background:var(--card);
+    border:1px dashed var(--line);
+    border-radius:14px;
+    padding:18px 20px;
+    margin-top:10px;
+  }
+  .example-box .tag-label{
+    font-size:12px;
+    font-weight:700;
+    color:var(--peach-ink);
+    background:var(--peach-tint);
+    border:1px solid var(--peach);
+    padding:3px 11px;
+    border-radius:999px;
+    display:inline-block;
+    margin-bottom:10px;
+  }
+  .example-box p{font-size:14.5px; color:var(--ink);}
+
+  /* tree diagram (topic tree) */
+  .tree-wrap{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px 24px;
+    text-align:center;
+  }
+  .tree-root{
+    display:inline-block;
+    background:var(--lilac-tint);
+    border:1.5px solid var(--lilac);
+    color:var(--lilac-ink);
+    font-weight:700;
+    font-size:14.5px;
+    padding:10px 22px;
+    border-radius:12px;
+    margin-bottom:0;
+  }
+  .tree-branches{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    margin-top:34px;
+    position:relative;
+    flex-wrap:wrap;
+  }
+  .tree-branches::before{
+    content:"";
+    position:absolute;
+    top:-17px; left:50%;
+    width:1px; height:17px;
+    background:var(--line);
+  }
+  .branch{
+    background:var(--blue-tint);
+    border:1.5px solid var(--blue);
+    border-radius:12px;
+    padding:12px 16px;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--blue-ink);
+    min-width:140px;
+    position:relative;
+  }
+  .branch::before{
+    content:"";
+    position:absolute;
+    top:-17px; left:50%;
+    width:1px; height:17px;
+    background:var(--line);
+  }
+
+  /* matrix / levels table */
+  .matrix-table{
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    font-size:14px;
+  }
+  .matrix-table th, .matrix-table td{
+    padding:14px 10px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    border-right:1px solid var(--line);
+  }
+  .matrix-table th:last-child, .matrix-table td:last-child{border-right:none;}
+  .matrix-table tr:last-child td{border-bottom:none;}
+  .matrix-table thead th{
+    background:var(--olive-tint);
+    color:var(--olive-ink);
+    font-weight:700;
+    font-size:13px;
+  }
+  .matrix-table tbody th{
+    background:var(--bg);
+    color:var(--ink);
+    font-weight:600;
+    text-align:right;
+    font-size:13.5px;
+  }
+  .matrix-table .yes{color:var(--olive-ink); font-weight:700; font-size:16px;}
+  .matrix-table .no{color:#D8D2C4;}
+
+  /* question types sub nav */
+  .subnav{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:28px;
+  }
+  .subtab{
+    padding:8px 15px;
+    border-radius:10px;
+    border:1.5px solid var(--line);
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--ink-soft);
+    transition:all .2s ease;
+  }
+  .subtab:hover{border-color:var(--peach);}
+  .subtab.active{
+    background:var(--peach-tint);
+    border-color:var(--peach);
+    color:var(--peach-ink);
+  }
+
+  .qtype-panel{display:none;}
+  .qtype-panel.active{display:block; animation:fade .3s ease;}
+  .qtype-head{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:6px;
+  }
+  .qtype-head .badge{
+    width:42px;height:42px;
+    border-radius:12px;
+    background:var(--peach-tint);
+    border:1px solid var(--peach);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--peach-ink);
+    font-weight:800;
+    font-size:16px;
+    flex-shrink:0;
+  }
+  .qtype-head h3{font-size:20px; font-weight:700; color:#453E5C;}
+  .qtype-desc{
+    color:var(--ink-soft);
+    font-size:15px;
+    margin:14px 0 22px;
+    max-width:700px;
+  }
+  .tips-list{display:flex; flex-direction:column; gap:10px; margin-bottom:22px;}
+  .tips-list li{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    font-size:14.5px;
+    color:var(--ink);
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 14px;
+  }
+  .tips-list li .tick{
+    width:20px;height:20px;
+    border-radius:50%;
+    background:var(--olive-tint);
+    color:var(--olive-ink);
+    flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;
+    font-weight:700;
+    margin-top:1px;
+  }
+
+  /* footer */
+  footer{
+    text-align:center;
+    padding:34px 6% 50px;
+    color:var(--ink-soft);
+    font-size:13px;
+  }
+
+  /* generic small line icon color helpers */
+  .ic-blue{color:var(--blue-ink);}
+  .ic-lilac{color:var(--lilac-ink);}
+  .ic-peach{color:var(--peach-ink);}
+  .ic-olive{color:var(--olive-ink);}
+
+  code.inline{
+    background:var(--bg);
+    border:1px solid var(--line);
+    padding:1px 7px;
+    border-radius:6px;
+    font-family:inherit;
+    font-size:13.5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-track" id="progressTrack"></div>
+
+<header class="site-header">
+  <div class="header-top">
+    <div class="header-text">
+      <span class="kicker">בית הספר להדרכה — סדנה מקצועית</span>
+      <h1>סדנת כתיבת מבחנים<br>החלק העיוני</h1>
+      <p>מהו מבחן? למה צריך אותו, ואיך מנסחים שאלות אינטליגנטיות שבאמת בודקות ידע? מדריך אינטראקטיבי שמלווה שלב אחר שלב בתהליך בניית מבחן עיוני איכותי — מעץ הנושאים ועד הוראות המבחן.</p>
+    </div>
+    <div class="header-icons">
+      <div class="icon-badge b1"><svg viewBox="0 0 24 24" fill="none" stroke="#4E7CA6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/><circle cx="12" cy="12" r="2.4"/></svg></div>
+      <div class="icon-badge b2"><svg viewBox="0 0 24 24" fill="none" stroke="#7A5FA8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M4 10a4 4 0 1 1 8 0M12 20v-6M20 20V7M20 7a4 4 0 1 0-8 0"/></svg></div>
+      <div class="icon-badge b3"><svg viewBox="0 0 24 24" fill="none" stroke="#C97A3B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h13"/></svg></div>
+      <div class="icon-badge b4"><svg viewBox="0 0 24 24" fill="none" stroke="#6F7E45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4M21 12v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/></svg></div>
+    </div>
+  </div>
+</header>
+
+<div class="topic-nav-wrap">
+  <nav class="topic-nav" id="topicNav"></nav>
+</div>
+
+<main id="mainContent">
+
+  <!-- 1 : תהליך בניית מבחן עיוני -->
+  <section class="page" data-page="process" data-color="var(--blue-ink)">
+    <div class="page-head">
+      <div class="badge" style="background:var(--blue-tint);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4E7CA6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+      </div>
+      <h2>תהליך בניית מבחן עיוני</h2>
+    </div>
+    <p class="page-sub">לפני שנכנסים לפרטים — למה בכלל צריך מבחן, ומה הופך מבחן ל"תקף"? כל שלבי התהליך הבאים נועדו להבטיח מבחן שבאמת משקף את מה שרצינו ללמד.</p>
+
+    <div class="section-label" style="--dot-color:var(--blue-ink)">מהו מבחן תקף</div>
+    <div class="grid cols-4">
+      <div class="card tint-blue">
+        <div class="mini-icon" style="background:#fff;"><svg viewBox="0 0 24 24" fill="none" stroke="#4E7CA6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M8 8h8M8 16h5"/></svg></div>
+        <h4>ממצה</h4>
+        <p>בוחן את כל החומר ומשקף את מטרות ההכשרה.</p>
+      </div>
+      <div class="card tint-lilac">
+        <div class="mini-icon" style="background:#fff;"><svg viewBox="0 0 24 24" fill="none" stroke="#7A5FA8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15v-6M12 15V9M16 15v-3"/></svg></div>
+        <h4>פרופורציונלי</h4>
+        <p>הנושאים מיוצגים בו באופן נכון, יחסית למשקלם בהכשרה.</p>
+      </div>
+      <div class="card tint-peach">
+        <div class="mini-icon" style="background:#fff;"><svg viewBox="0 0 24 24" fill="none" stroke="#C97A3B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+        <h4>בלעדי</h4>
+        <p>בוחן רק את הרכיבים הרלוונטיים להכשרה — ולא מעבר לכך.</p>
+      </div>
+      <div class="card tint-olive">
+        <div class="mini-icon" style="background:#fff;"><svg viewBox="0 0 24 24" fill="none" stroke="#6F7E45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15l4-8 4 6 3-4 5 6"/></svg></div>
+        <h4>מותאם לרמת קושי</h4>
+        <p>הן של התחום המוערך, והן של המוערכים עצמם.</p>
+      </div>
+    </div>
+
+    <div class="section-label" style="--dot-color:var(--blue-ink); margin-top:44px;">שבעת השלבים בבניית מבחן</div>
+    <div class="stepper">
+      <div class="step">
+        <div class="step-line"><div class="step-num" style="background:var(--lilac-ink)">1</div><div class="step-connector"></div></div>
+        <div class="step-body"><h4>הכנת עץ נושאים לבחינה</h4><p>פירוק תחום התוכן לנושאי משנה, בדומה לענפים על עץ.</p><span class="tag">נושא באתר</span></div>
+      </div>
+      <div class="step">
+        <div class="step-line"><div class="step-num" style="background:var(--blue-ink)">2</div><div class="step-connector"></div></div>
+        <div class="step-body"><h4>התאמת רמת הידע</h4><p>קביעת רמת הלמידה הנדרשת בכל נושא — מזיכרון ועד יצירה.</p><span class="tag">נושא באתר</span></div>
+      </div>
+      <div class="step">
+        <div class="step-line"><div class="step-num" style="background:var(--peach-ink)">3</div><div class="step-connector"></div></div>
+        <div class="step-body"><h4>קביעת כמות שאלות בכל נושא</h4><p>כמה שאלות, באיזו רמה, לכל נושא — בהתאם לחשיבותו היחסית.</p><span class="tag">נושא באתר</span></div>
+      </div>
+      <div class="step">
+        <div class="step-line"><div class="step-num" style="background:var(--olive-ink)">4</div><div class="step-connector"></div></div>
+        <div class="step-body"><h4>חיבור פריטי השאלות</h4><p>כתיבת השאלות עצמן, כולל ניקוד וניסוח ההנחיה לכל שאלה.</p><span class="tag">נושא באתר</span></div>
+      </div>
+      <div class="step">
+        <div class="step-line"><div class="step-num" style="background:var(--lilac-ink)">5</div><div class="step-connector"></div></div>
+        <div class="step-body"><h4>חיבור הוראות למבחן</h4><p>ניסוח ההוראות הכלליות שמלוות את הנבחן לאורך כל המבחן.</p><span class="tag">נושא באתר</span></div>
+      </div>
+      <div class="step">
+        <div class="step-line"><div class="step-num" style="background:var(--blue-ink)">6</div><div class="step-connector"></div></div>
+        <div class="step-body"><h4>הרצת פיילוט</h4><p>בדיקת המבחן על קבוצה מצומצמת לפני שימוש רחב.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-line"><div class="step-num" style="background:var(--peach-ink)">7</div></div>
+        <div class="step-body"><h4>ביצוע הערכה ובקרה</h4><p>בחינת תוצאות המבחן והפקת לקחים לשיפור מתמיד.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 : הכנת עץ נושאים לבחינה -->
+  <section class="page" data-page="tree" data-color="var(--lilac-ink)">
+    <div class="page-head">
+      <div class="badge" style="background:var(--lilac-tint);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7A5FA8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M4 10a4 4 0 1 1 8 0M12 20v-6M20 20V7M20 7a4 4 0 1 0-8 0"/></svg>
+      </div>
+      <h2>הכנת עץ נושאים לבחינה</h2>
+    </div>
+    <p class="page-sub">השלב הראשון בבניית מבחן: פירוק תחום התוכן לנושאי משנה מוגדרים וברורים — כמו ענפים על עץ. עץ הנושאים הוא השלד שעליו ייבנה כל שאר המבחן.</p>
+
+    <div class="section-label" style="--dot-color:var(--lilac-ink)">מבנה עקרוני</div>
+    <div class="tree-wrap">
+      <div class="tree-root">עץ נושאים</div>
+      <div class="tree-branches">
+        <div class="branch">נושא א'</div>
+        <div class="branch">נושא ב'</div>
+        <div class="branch">נושא ג'</div>
+        <div class="branch">נושא ד'</div>
+      </div>
+    </div>
+
+    <div class="section-label" style="--dot-color:var(--lilac-ink); margin-top:44px;">דוגמה מהשטח</div>
+    <div class="tree-wrap">
+      <div class="tree-root">עץ נושאים</div>
+      <div class="tree-branches">
+        <div class="branch">עקרונות בלמידת אנוש</div>
+        <div class="branch">ניסוח וניתוח מטרות</div>
+        <div class="branch">טכניקות מסירה</div>
+        <div class="branch">מבנה יחידת לימוד</div>
+      </div>
+    </div>
+    <p class="page-sub" style="margin-top:18px; margin-bottom:0;">כל אחד מהנושאים הללו יעבור בהמשך את שאר שלבי התהליך בנפרד — התאמת רמת ידע, קביעת כמות שאלות, ולבסוף כתיבת פריטי השאלות עצמם.</p>
+  </section>
+
+  <!-- 3 : התאמת רמת הידע -->
+  <section class="page" data-page="levels" data-color="var(--blue-ink)">
+    <div class="page-head">
+      <div class="badge" style="background:var(--blue-tint);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4E7CA6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19l5-5 4 4 7-7"/><path d="M14 11h6v6"/></svg>
+      </div>
+      <h2>התאמת רמת הידע</h2>
+    </div>
+    <p class="page-sub">לכל נושא בעץ יש לקבוע את רמת הלמידה הנדרשת ממנו. ארבע רמות, מהבסיסית לגבוהה ביותר — וכל רמה דורשת סוג שונה של שאלה.</p>
+
+    <div class="section-label" style="--dot-color:var(--blue-ink)">ארבע רמות הלמידה</div>
+    <div class="ladder">
+      <div class="rung">
+        <div class="rung-num" style="background:var(--olive-ink)">1</div>
+        <div><h4>זיכרון והבנה</h4><p>שליפת מידע וידיעת עובדות בסיסיות.</p></div>
+      </div>
+      <div class="rung">
+        <div class="rung-num" style="background:var(--blue-ink)">2</div>
+        <div><h4>תפעול והרגל</h4><p>יישום נוהל או פעולה מוכרת בפועל.</p></div>
+      </div>
+      <div class="rung">
+        <div class="rung-num" style="background:var(--lilac-ink)">3</div>
+        <div><h4>ניתוח והערכה</h4><p>בחינת מצב, איתור טעות או שיפוט מושכל.</p></div>
+      </div>
+      <div class="rung">
+        <div class="rung-num" style="background:var(--peach-ink)">4</div>
+        <div><h4>יצירה</h4><p>פיתוח פתרון או תוכנית חדשה למצב מורכב.</p></div>
+      </div>
+    </div>
+
+    <div class="section-label" style="--dot-color:var(--blue-ink); margin-top:44px;">דוגמאות שאלה לפי רמה</div>
+    <div class="grid cols-2">
+      <div class="example-box">
+        <span class="tag-label" style="color:var(--olive-ink); background:var(--olive-tint); border-color:var(--olive);">זיכרון והבנה</span>
+        <p>"באיזו שנה פרצה מלחמת יום הכיפורים?"</p>
+      </div>
+      <div class="example-box">
+        <span class="tag-label" style="color:var(--blue-ink); background:var(--blue-tint); border-color:var(--blue);">תפעול והרגל</span>
+        <p>אתה מדריך על מכשיר קשר. עלייך לתפעל את מכשיר הקשר על פי הסד"פ שנלמד.</p>
+      </div>
+      <div class="example-box">
+        <span class="tag-label" style="color:var(--lilac-ink); background:var(--lilac-tint); border-color:var(--lilac);">ניתוח והערכה</span>
+        <p>קטע טקסט קצר המתאר מדריכה שהעבירה שיעור — על החניכים לזהות באיזו טכניקת מסירה היא שגתה.</p>
+      </div>
+      <div class="example-box">
+        <span class="tag-label">יצירה</span>
+        <p>קיימת בעיה ביחידתך, וכל המדריכים מעבירים שיעורים בצורה לא טובה. עלייך לפתח תוכנית שתפתור את הבעיה. בתשובתך התייחס ל...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 : קביעת כמות שאלות בכל נושא -->
+  <section class="page" data-page="quantity" data-color="var(--peach-ink)">
+    <div class="page-head">
+      <div class="badge" style="background:var(--peach-tint);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#C97A3B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="4" height="10"/><rect x="10" y="6" width="4" height="14"/><rect x="17" y="3" width="4" height="17"/></svg>
+      </div>
+      <h2>קביעת כמות שאלות בכל נושא</h2>
+    </div>
+    <p class="page-sub">לא כל נושא צריך שאלות בכל רמות הלמידה, ולא כל הנושאים שווים במשקלם. כמות השאלות בכל תא בעץ נקבעת לפי מידת החשיבות היחסית של אותו נושא ואותה רמת ידע.</p>
+
+    <div class="section-label" style="--dot-color:var(--peach-ink)">איזו רמה רלוונטית לכל נושא</div>
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th style="text-align:right;">נושא \ רמת למידה</th>
+          <th>זיכרון והבנה</th>
+          <th>תפעול והרגל</th>
+          <th>ניתוח והערכה</th>
+          <th>יצירה</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th>עקרונות בלמידת אנוש</th><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td><td class="no">—</td></tr>
+        <tr><th>ניסוח וניתוח מטרות</th><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><th>טכניקות מסירה</th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td></tr>
+        <tr><th>מבנה יחידת לימוד</th><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px; color:var(--ink-soft); margin-top:10px;">* הטבלה ממחישה את העיקרון: לכל נושא מותאמות רק הרמות הרלוונטיות לו בפועל.</p>
+
+    <div class="section-label" style="--dot-color:var(--peach-ink); margin-top:44px;">איך קובעים כמה שאלות בכל תא</div>
+    <div class="grid cols-3">
+      <div class="card">
+        <div class="mini-icon" style="background:var(--blue-tint);"><svg viewBox="0 0 24 24" fill="none" stroke="#4E7CA6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+        <h4>רמת הלמידה הנדרשת</h4>
+        <p>מהי רמת הלמידה הנדרשת בשאלה — עובדתית או מורכבת יותר?</p>
+      </div>
+      <div class="card">
+        <div class="mini-icon" style="background:var(--lilac-tint);"><svg viewBox="0 0 24 24" fill="none" stroke="#7A5FA8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <h4>התכנים העיקריים</h4>
+        <p>מהם התכנים העיקריים שיש לבחון בכל נושא ונושא?</p>
+      </div>
+      <div class="card">
+        <div class="mini-icon" style="background:var(--peach-tint);"><svg viewBox="0 0 24 24" fill="none" stroke="#C97A3B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15v-6M12 15V9M16 15v-3"/></svg></div>
+        <h4>חשיבות יחסית</h4>
+        <p>מהי חשיבות הידע הנשאל, ביחס לשאר השאלות באותו הפרק?</p>
+      </div>
+    </div>
+    <div class="example-box" style="margin-top:16px;">
+      <span class="tag-label" style="color:var(--olive-ink); background:var(--olive-tint); border-color:var(--olive);">כלל ניקוד</span>
+      <p>סוג פריט השאלה ורמת הקושי שלו צריכים לקבל ניקוד תואם: שאלת נכון / לא נכון לא תקבל ניקוד גבוה יותר משאלה קצרה וממוקדת באותו הנושא.</p>
+    </div>
+  </section>
+
+  <!-- 5 : חיבור פריטי השאלות -->
+  <section class="page" data-page="items" data-color="var(--olive-ink)">
+    <div class="page-head">
+      <div class="badge" style="background:var(--olive-tint);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#6F7E45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20l-7-4V7l7-4 7 4v9l-7 4z"/><path d="M12 20v-9M5 7l7 4 7-4"/></svg>
+      </div>
+      <h2>חיבור פריטי השאלות</h2>
+    </div>
+    <p class="page-sub">בשלב הזה כותבים בפועל את השאלות — כשלכל שאלה נדרשת גם החלטה על ניקוד וגם ניסוח מדויק של ההנחיה. (לפירוט סוגי השאלות עצמם — ראו את הנושא הבא).</p>
+
+    <div class="section-label" style="--dot-color:var(--olive-ink)">שלוש שאלות לניקוד המבחן</div>
+    <div class="stepper">
+      <div class="step">
+        <div class="step-line"><div class="step-num" style="background:var(--olive-ink)">1</div><div class="step-connector"></div></div>
+        <div class="step-body"><h4>מהי רמת הלמידה הנדרשת בשאלה?</h4></div>
+      </div>
+      <div class="step">
+        <div class="step-line"><div class="step-num" style="background:var(--olive-ink)">2</div><div class="step-connector"></div></div>
+        <div class="step-body"><h4>מהם התכנים העיקריים לבחינה?</h4></div>
+      </div>
+      <div class="step">
+        <div class="step-line"><div class="step-num" style="background:var(--olive-ink)">3</div></div>
+        <div class="step-body"><h4>מהי חשיבות הידע הנשאל בפרק הספציפי, יחסית לשאר השאלות באותו הפרק?</h4></div>
+      </div>
+    </div>
+
+    <div class="section-label" style="--dot-color:var(--olive-ink); margin-top:44px;">מה כוללת ההנחיה לכל שאלה</div>
+    <div class="grid cols-2">
+      <div class="card">
+        <div class="mini-icon" style="background:var(--blue-tint);"><svg viewBox="0 0 24 24" fill="none" stroke="#4E7CA6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h4>ניקוד לכל שאלה</h4>
+        <p>לדוגמה: תשובה נכונה מזכה ב-10 נקודות.</p>
+      </div>
+      <div class="card">
+        <div class="mini-icon" style="background:var(--lilac-tint);"><svg viewBox="0 0 24 24" fill="none" stroke="#7A5FA8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20l9-9-4-4-9 9v4h4z"/></svg></div>
+        <h4>המשימה הנדרשת</h4>
+        <p>לדוגמה: הסבר מדוע, התאם את, ציין מספר.</p>
+      </div>
+      <div class="card">
+        <div class="mini-icon" style="background:var(--peach-tint);"><svg viewBox="0 0 24 24" fill="none" stroke="#C97A3B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h8"/></svg></div>
+        <h4>מידת הפירוט הנדרשת</h4>
+        <p>בשאלה פתוחה, לדוגמה: אורך התשובה לא יעלה על עמוד אחד.</p>
+      </div>
+      <div class="card">
+        <div class="mini-icon" style="background:var(--olive-tint);"><svg viewBox="0 0 24 24" fill="none" stroke="#6F7E45" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
+        <h4>כיצד לסמן תשובה נכונה</h4>
+        <p>בשאלות סגורות, לדוגמה: הקף בעיגול, סמן באיקס.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 : סוגי שאלות -->
+  <section class="page" data-page="types" data-color="var(--peach-ink)">
+    <div class="page-head">
+      <div class="badge" style="background:var(--peach-tint);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#C97A3B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4"/><circle cx="12" cy="17" r=".6" fill="#C97A3B"/></svg>
+      </div>
+      <h2>סוגי שאלות</h2>
+    </div>
+    <p class="page-sub">תשע צורות ניסוח נפוצות למבחן עיוני — לכל אחת יתרונות, מגבלות ודגשים משלה. בחרו סוג לצפייה בהסבר, בדגשים ובדוגמה.</p>
+
+    <div class="subnav" id="qtypeNav"></div>
+
+    <div id="qtypePanels">
+
+      <div class="qtype-panel" data-type="close">
+        <div class="qtype-head"><div class="badge">1</div><h3>קלוז (Close)</h3></div>
+        <p class="qtype-desc">בשאלה זו נדרש החניך לקרוא טקסט שממנו נשמטו מילים מסוימות, ובמקומן נשאר מקום ריק. עליו להשלים את המילים החסרות מתוך הבנת ההקשר — בעזרת בנק מילים (קלוז <strong>סגור</strong>) או בלעדיו (קלוז <strong>פתוח</strong>).</p>
+        <ul class="tips-list">
+          <li><span class="tick">✓</span>כשמוסיפים מחסן מילים בקלוז סגור — יש לציין בהוראות כיצד להתייחס אליו: למלא רק ממנו, להיעזר בו בלבד, האם ניתן למלא מילים אחרות וכו'.</li>
+          <li><span class="tick">✓</span>יש להשאיר אורך מרווחים זהה לכל החוסרים, כדי לא לרמוז לנבחן על התשובה הנכונה.</li>
+          <li><span class="tick">✓</span>אין להשמיט מילה בתחילת משפט — הדבר מבלבל את הנבחן, שאינו בטוח מה עליו להשלים.</li>
+          <li><span class="tick">✓</span>יש להימנע מציטוטים ישירים מתוך חומר הלימוד — המטרה היא להבין את החומר, לא לשנן במדויק את מה שנאמר או נכתב בשיעור.</li>
+        </ul>
+        <div class="example-box">
+          <span class="tag-label">דוגמה לשאלה</span>
+          <p>ה-M16 הוא רובה סער שמנגנונו מבוסס על לחץ גזים וקירור אוויר, ועל עקרון ה-<code class="inline">מכנס סגור</code>. הכלי מוזן באמצעות מחסנית המכילה <code class="inline">30</code> כדורים. בצה"ל מקובל למלא את המחסנית ב-<code class="inline">29</code> כדורים בלבד, על מנת למנוע <code class="inline">מעצורים</code> ולהאריך את חיי המחסנית. משקלו הנמוך של הנשק מושג על ידי שימוש בסגסוגות <code class="inline">אלומיניום</code> וחלקי <code class="inline">פלסטיק</code> עבור רוב גוף הנשק, כאשר <code class="inline">בית הבליעה</code> ומנגנון הירי מורכבים מ-<code class="inline">פלדה</code>.</p>
+        </div>
+      </div>
+
+      <div class="qtype-panel" data-type="completion">
+        <div class="qtype-head"><div class="badge">2</div><h3>השלמה</h3></div>
+        <p class="qtype-desc">פריט זה מתאים לבחינת אוצר מילים, תאריכים, שמות, מינוחים וכדומה. השאלה דומה מאוד ל"קלוז", אך כאן מדובר במשפטים בודדים ועצמאיים ולא בקטע טקסט רציף.</p>
+        <ul class="tips-list">
+          <li><span class="tick">✓</span>גם כאן אין להשמיט מילים מתחילת המשפט.</li>
+          <li><span class="tick">✓</span>אורך הרווחים החסרים צריך להיות שווה בכל המשפטים.</li>
+        </ul>
+        <div class="example-box">
+          <span class="tag-label">דוגמה לשאלה</span>
+          <p>גובהו של החרמון הוא _______ מטרים.<br>גיל הגיוס על פי החוק במדינת ישראל הוא _____ שנים.</p>
+        </div>
+      </div>
+
+      <div class="qtype-panel" data-type="truefalse">
+        <div class="qtype-head"><div class="badge">3</div><h3>נכון / לא נכון</h3></div>
+        <p class="qtype-desc">לנבחן ניתנת שורת עובדות, ועליו לציין עבור כל אחת מהן האם היא נכונה או שגויה. ניתן לנסח בשתי צורות תחביריות: קביעת עובדה ("נכון / לא נכון") או שאילת שאלה ("כן / לא").</p>
+        <div class="grid cols-2" style="margin-bottom:22px;">
+          <div class="card">
+            <h4>קביעת עובדה</h4>
+            <p>"עיר הבירה של לבנון היא דמשק."<br>נכון / לא נכון.</p>
+          </div>
+          <div class="card">
+            <h4>שאילת שאלה</h4>
+            <p>"האם עיר הבירה של לבנון היא דמשק?"<br>כן / לא.</p>
+          </div>
+        </div>
+        <ul class="tips-list">
+          <li><span class="tick">✓</span>כל היגד צריך להיות חד-משמעי, ללא מקום לפרשנות כפולה.</li>
+          <li><span class="tick">✓</span>רצוי לבקש נימוק להיגד שגוי, לא רק את הסימון עצמו.</li>
+          <li><span class="tick">✓</span>לשמור על מספר דומה של היגדים נכונים ולא נכונים.</li>
+          <li><span class="tick">✓</span>לכלול כמות מרובה של היגדים.</li>
+          <li><span class="tick">✓</span>אורך ההיגדים צריך להיות שווה, כדי לא לרמוז על התשובה.</li>
+        </ul>
+      </div>
+
+      <div class="qtype-panel" data-type="identify">
+        <div class="qtype-head"><div class="badge">4</div><h3>זיהוי</h3></div>
+        <p class="qtype-desc">בשאלה זו נבחנים החניכים בהכרתם או בזכירתם של שמות חלקים, כלים וסימנים מסוימים. השיטה מתאימה גם לבדיקת הכרת מיקומם של פרטים על גבי מערכת, מפה או שרטוט.</p>
+        <ul class="tips-list">
+          <li><span class="tick">✓</span>אם מוסיפים מחסן מילים — יש לציין בהוראות כיצד להתייחס אליו: למלא רק ממנו, להיעזר בו בלבד, וכו'.</li>
+        </ul>
+        <div class="example-box">
+          <span class="tag-label">דוגמה לשאלה</span>
+          <p>השלם את שמות השיניים בשושנת המכלול של ה-M16.</p>
+        </div>
+      </div>
+
+      <div class="qtype-panel" data-type="matching">
+        <div class="qtype-head"><div class="badge">5</div><h3>התאמה</h3></div>
+        <p class="qtype-desc">השאלה בנויה משתי עמודות, כשכל עובדה באחת קשורה לעובדה מקבילה בשנייה. על הנבחן לחבר בין העמודות — בכתיבת מספר התשובה המתאימה, או במתיחת קו. שאלה קלה לחיבור, ויזואלית וברורה.</p>
+        <ul class="tips-list">
+          <li><span class="tick">✓</span>כל סעיף בכל עמודה צריך להיות קצר וממצה.</li>
+          <li><span class="tick">✓</span>מעל כל עמודה יש להוסיף כותרת, ולכלול את כותרות העמודות גם בהוראת השאלה.</li>
+          <li><span class="tick">✓</span>יש לציין את צורת ההתאמה בין הטורים — מתיחת קו, התאמת מספר וכו'.</li>
+          <li><span class="tick">✓</span>כל עמודה צריכה לכלול פריטים מאותה משפחה בלבד (למשל: לא לערבב "מלחמות" עם "סיבות לפרוץ מלחמה" באותה עמודה).</li>
+          <li><span class="tick">✓</span>מומלץ לכלול מספר שונה של פריטים בכל צד — כדי להקשות על ניחוש. סך פריטי ההתאמה: 5–12, לא פחות ולא יותר.</li>
+          <li><span class="tick">✓</span>יש לציין בהוראה כמה פעמים ניתן להשתמש בכל תשובה.</li>
+        </ul>
+        <div class="example-box">
+          <span class="tag-label">דוגמה לשאלה</span>
+          <p>ציין ליד כל מלחמה את המספר המייצג את ראש הממשלה שכיהן במהלכה.</p>
+        </div>
+      </div>
+
+      <div class="qtype-panel" data-type="order">
+        <div class="qtype-head"><div class="badge">6</div><h3>סדר</h3></div>
+        <p class="qtype-desc">שאלה זו מיועדת לנושאי לימוד שעיקרם סדר. מציגים בפני הנבחן רשימה בלתי מסודרת שעליו לסדר מחדש. הבעיה העיקרית: טעויות נגררות — לעיתים שאלה שלמה נפסלת בגלל טעות במיקומו של סעיף אחד בלבד.</p>
+        <ul class="tips-list">
+          <li><span class="tick">✓</span>יש לחבר סעיפים ממוקדים, מתומצתים וקצרים — כדי למנוע עומס ויזואלי על הנבחן.</li>
+          <li><span class="tick">✓</span>יש להימנע ממספור הסעיפים מראש — הדבר מוסיף לבלבול ומשפיע על הנבחן.</li>
+          <li><span class="tick">✓</span>יש לכתוב את השאלה בעמוד אחד — פיצול לשני עמודים גורם לדפדוף מיותר ולבלבול.</li>
+          <li><span class="tick">✓</span>יש לציין במפורש שהסדר המוצג כרגע מבולגן.</li>
+        </ul>
+        <div class="example-box">
+          <span class="tag-label">דוגמה לשאלה</span>
+          <p>סדר את השיחות האישיות על פי סדרן בקורס: שיחת טרום שיבוץ • שיחת יעדים • שיחת אמצע • חוו"ד סוף.</p>
+        </div>
+      </div>
+
+      <div class="qtype-panel" data-type="choice">
+        <div class="qtype-head"><div class="badge">7</div><h3>רב / חד ברירה</h3></div>
+        <p class="qtype-desc">הצורה השכיחה ביותר של שאלה בצה"ל — הידועה גם כ"שאלה אמריקאית". הפריט בנוי משאלה ומספר תשובות אפשריות, כאשר (לרוב) רק אחת מהן נכונה. על הנבחן לבחור מבין האלטרנטיבות את התשובה הנכונה.</p>
+        <ul class="tips-list">
+          <li><span class="tick">✓</span>המסיחים והתשובה הנכונה חייבים להיות מנוסחים באורך זהה ובאופן דומה — כדי למנוע רמז או הטעיה שלא לצורך.</li>
+          <li><span class="tick">✓</span>השאלה, התשובה והמסיחים צריכים להתבסס על עובדה אחת בלבד — לא ניתן לשלב שתי עובדות (למשל: היכן דוד בן-גוריון נולד, ובאיזו שנה הכריז על הקמת המדינה).</li>
+          <li><span class="tick">✓</span>אין לכתוב מסיחים מופרכים באופן בולט — הדבר פוגע באיכות המבחן, גם עבור מי שלא למד.</li>
+          <li><span class="tick">✓</span>יש לציין 4 אפשרויות לשאלה.</li>
+        </ul>
+        <div class="example-box">
+          <span class="tag-label">דוגמה לשאלה</span>
+          <p>באיזו שנה נפטר דוד בן-גוריון?<br>א. 1973&nbsp;&nbsp; ב. 1978&nbsp;&nbsp; ג. 1980&nbsp;&nbsp; ד. 1969</p>
+        </div>
+      </div>
+
+      <div class="qtype-panel" data-type="list">
+        <div class="qtype-head"><div class="badge">8</div><h3>רשימה</h3></div>
+        <p class="qtype-desc">בפריט רשימה מוצגת לחניך הוראת ביצוע, מבלי שתינתן לו כל חלק מהתשובה עצמה.</p>
+        <ul class="tips-list">
+          <li><span class="tick">✓</span>יש להשתמש בניסוח ממוקד וברור.</li>
+          <li><span class="tick">✓</span>יש לפרט את מספר הסעיפים המבוקש, בהתאם לכמות הפריטים שנרצה שהנבחן יכתוב.</li>
+        </ul>
+        <div class="example-box">
+          <span class="tag-label">דוגמה לשאלה</span>
+          <p>מנה את ערי החוף של ישראל מצפון לדרום:<br>א. ___&nbsp;&nbsp; ב. ___&nbsp;&nbsp; ג. ___&nbsp;&nbsp; ד. ___</p>
+        </div>
+      </div>
+
+      <div class="qtype-panel" data-type="open">
+        <div class="qtype-head"><div class="badge">9</div><h3>פתוחה</h3></div>
+        <p class="qtype-desc">בשאלה זו מתבקש החניך לנסח תשובה באורך של מספר שורות. השאלה מוגדרת וכוללת הנחיות ברורות המכוונות את הנבחן לכתיבת התשובה. הנבחן אינו מוגבל מחשבתית, והבוחן יכול לאתר דרכה את החולשות של החניך בחומר הנלמד.</p>
+        <ul class="tips-list">
+          <li><span class="tick">✓</span>יש להשתמש במילות ההוראה הנכונות — פרט, מנה, הסבר, השווה — הבוחנות את רמת החשיבה הנדרשת.</li>
+          <li><span class="tick">✓</span>יש להגביל את היקף התשובה, למשל: "לרשותך שתי שורות בלבד למענה על השאלה".</li>
+          <li><span class="tick">✓</span>ניתן להגביל גם באמצעות סוג המטלה הנדרשת — למשל: "בנה דיאגרמה...", "ערוך טבלה והשווה...".</li>
+        </ul>
+        <div class="example-box">
+          <span class="tag-label">דוגמה לשאלה</span>
+          <p>פרט מהם הגורמים לפרוץ מלחמת יום הכיפורים? לרשותך שתי שורות למענה על השאלה.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7 : חיבור הוראות למבחן -->
+  <section class="page" data-page="instructions" data-color="var(--lilac-ink)">
+    <div class="page-head">
+      <div class="badge" style="background:var(--lilac-tint);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#7A5FA8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/><path d="M15 2v5h5M8 13h8M8 17h5"/></svg>
+      </div>
+      <h2>חיבור הוראות למבחן</h2>
+    </div>
+    <p class="page-sub">השלב האחרון: ניסוח ההוראות הכלליות שמלוות את הנבחן מרגע פתיחת המבחן ועד סיומו, ומבהירות לו את כללי המשחק.</p>
+
+    <div class="section-label" style="--dot-color:var(--lilac-ink)">מה כוללות הוראות המבחן</div>
+    <div class="grid cols-4">
+      <div class="card"><h4>הזמן המוקצב</h4><p>כמה זמן עומד לרשות הנבחן לביצוע המבחן.</p></div>
+      <div class="card"><h4>מטרת המבחן</h4><p>על מה בודקים ולשם מה.</p></div>
+      <div class="card"><h4>בסיס הידע</h4><p>על סמך מה יש לענות — חומר הלימוד שנלמד בשיעורים.</p></div>
+      <div class="card"><h4>ציון מעבר</h4><p>מהו הציון המינימלי הנדרש כדי לעבור.</p></div>
+      <div class="card"><h4>דרך הסימון</h4><p>כיצד יש לסמן את התשובה הנכונה.</p></div>
+      <div class="card"><h4>כללי בחירה בין שאלות</h4><p>אם יש אפשרות בחירה — מה הכללים לכך.</p></div>
+      <div class="card"><h4>הניקוד על התשובות</h4><p>איך מתחלק הניקוד בין השאלות השונות.</p></div>
+    </div>
+
+    <div class="section-label" style="--dot-color:var(--lilac-ink); margin-top:44px;">דוגמה להוראות מבחן</div>
+    <div class="example-box">
+      <span class="tag-label">הוראות לנבחן</span>
+      <p>
+        נבחן יקר,<br><br>
+        אתה עומד להיבחן על סוגי הפגזים בטנק.<br>
+        מטרת המבחן הינה בחינת הידע שלך על סוגי הפגזים, כושר הבדלתך ביניהם וזיהוי ייעודם.<br>
+        המבחן מבוסס על החומר הנלמד בשיעורים, על כן עלייך להתייחס בתשובותייך על פי מה שלמדת.<br>
+        שים לב — אופן סימון התשובות וניקוד השאלה יפורט בכל שאלה.<br>
+        יש לענות על כלל השאלות במבחן.<br>
+        לרשותך 90 דק' לביצוע המבחן.<br>
+        ציון עובר — 85.<br><br>
+        בהצלחה!
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>מדריך אינטראקטיבי לסדנת כתיבת מבחנים — החלק העיוני · מבוסס על חומרי הסדנה</footer>
+
+<script>
+  const topics = [
+    { id:"process",     label:"תהליך בניית מבחן",         color:"var(--blue-ink)",  tint:"var(--blue-tint)" },
+    { id:"tree",         label:"עץ נושאים",                color:"var(--lilac-ink)", tint:"var(--lilac-tint)" },
+    { id:"levels",       label:"התאמת רמת הידע",           color:"var(--blue-ink)",  tint:"var(--blue-tint)" },
+    { id:"quantity",     label:"כמות שאלות בכל נושא",      color:"var(--peach-ink)", tint:"var(--peach-tint)" },
+    { id:"items",        label:"חיבור פריטי השאלות",       color:"var(--olive-ink)", tint:"var(--olive-tint)" },
+    { id:"types",        label:"סוגי שאלות",               color:"var(--peach-ink)", tint:"var(--peach-tint)" },
+    { id:"instructions", label:"הוראות למבחן",             color:"var(--lilac-ink)", tint:"var(--lilac-tint)" },
+  ];
+
+  const nav = document.getElementById("topicNav");
+  const progressTrack = document.getElementById("progressTrack");
+
+  topics.forEach((t, i) => {
+    const seg = document.createElement("div");
+    seg.className = "progress-seg";
+    seg.style.setProperty("--seg-color", t.color);
+    seg.dataset.idx = i;
+    progressTrack.appendChild(seg);
+
+    const btn = document.createElement("button");
+    btn.className = "tab";
+    btn.dataset.page = t.id;
+    btn.style.setProperty("--tab-color", t.color);
+    btn.style.setProperty("--tab-tint", t.tint);
+    btn.innerHTML = `<span class="num">${i+1}</span><span>${t.label}</span>`;
+    btn.addEventListener("click", () => goTo(t.id));
+    nav.appendChild(btn);
+  });
+
+  function goTo(pageId){
+    const idx = topics.findIndex(t => t.id === pageId);
+    document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.dataset.page === pageId));
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.page === pageId));
+    document.querySelectorAll(".progress-seg").forEach(s => s.classList.toggle("filled", +s.dataset.idx <= idx));
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  goTo("process");
+
+  // question type sub-navigation
+  const qtypes = [
+    { id:"close", label:"קלוז" },
+    { id:"completion", label:"השלמה" },
+    { id:"truefalse", label:"נכון / לא נכון" },
+    { id:"identify", label:"זיהוי" },
+    { id:"matching", label:"התאמה" },
+    { id:"order", label:"סדר" },
+    { id:"choice", label:"רב / חד ברירה" },
+    { id:"list", label:"רשימה" },
+    { id:"open", label:"פתוחה" },
+  ];
+  const qtypeNav = document.getElementById("qtypeNav");
+  qtypes.forEach((q, i) => {
+    const btn = document.createElement("button");
+    btn.className = "subtab";
+    btn.dataset.type = q.id;
+    btn.textContent = `${i+1}. ${q.label}`;
+    btn.addEventListener("click", () => goToType(q.id));
+    qtypeNav.appendChild(btn);
+  });
+
+  function goToType(typeId){
+    document.querySelectorAll(".qtype-panel").forEach(p => p.classList.toggle("active", p.dataset.type === typeId));
+    document.querySelectorAll(".subtab").forEach(b => b.classList.toggle("active", b.dataset.type === typeId));
+  }
+  goToType("close");
+</script>
+
+</body>
+</html>
